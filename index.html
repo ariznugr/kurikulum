@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hitung Mundur Agenda Kurikulum · MTsN 7 Boyolali</title>
+<style>
+:root{
+  --green-900:#06391f;
+  --green-800:#0b5a35;
+  --green-600:#2f8a59;
+  --green-100:#e3f1e8;
+  --green-50:#f1f8f3;
+  --paper:#ffffff;
+  --ink:#16231b;
+  --muted:#5c6b61;
+  --line:#d5e2d9;
+  --gold:#c8962e;
+  --gold-soft:#fbf1d9;
+  --done:#8a968e;
+  --radius:10px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  line-height:1.5;
+}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px 64px}
+
+/* Kop */
+.kop{background:#fff;color:var(--green-800);border-bottom:4px solid var(--gold)}
+.kop .wrap{padding-top:18px;padding-bottom:16px}
+.kop small{display:block;color:var(--muted);font-size:.8rem}
+.kop h1{margin:2px 0 0;font-size:1.25rem;font-weight:600;letter-spacing:.01em}
+
+/* Hero */
+.hero{background:var(--green-100);color:var(--green-900);padding:28px 0 30px}
+.hero .live{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;min-height:30px}
+.chip{
+  display:inline-flex;align-items:center;gap:8px;
+  background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:4px 12px;font-size:.82rem;
+}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green-600);box-shadow:0 0 0 0 rgba(47,138,89,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(47,138,89,0)}100%{box-shadow:0 0 0 0 rgba(47,138,89,0)}}
+.hero .label{margin:0;font-size:.9rem;color:var(--muted)}
+.hero h2{margin:2px 0 4px;font-size:1.45rem;font-weight:600;line-height:1.3;max-width:34ch}
+.hero .sub{margin:0 0 22px;color:var(--muted);font-size:.92rem}
+.clock{display:grid;grid-template-columns:repeat(4,1fr);max-width:560px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.clock div{padding:14px 6px 10px;text-align:center}
+.clock div+div{border-left:1px solid var(--line)}
+.clock b{display:block;color:var(--green-800);font-size:clamp(2rem,9vw,3.4rem);font-weight:300;line-height:1.05;font-variant-numeric:tabular-nums}
+.clock span{font-size:.78rem;color:var(--muted)}
+.empty{padding:6px 0;font-size:1.05rem}
+
+/* Tonggak */
+.mile{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.mile div{background:var(--green-50);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:var(--radius);padding:12px 14px}
+.mile small{display:block;color:var(--muted);font-size:.8rem}
+.mile strong{display:block;font-size:1.05rem;font-variant-numeric:tabular-nums}
+.mile em{font-style:normal;color:var(--muted);font-size:.82rem}
+
+/* Notifikasi */
+.panel{margin-top:22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--green-50)}
+.panel summary{cursor:pointer;padding:14px 16px;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.panel summary::-webkit-details-marker{display:none}
+.panel summary::after{content:"▾";color:var(--muted);transition:transform .2s}
+.panel[open] summary::after{transform:rotate(180deg)}
+.panel .body{padding:0 16px 16px}
+.status{display:inline-block;font-size:.78rem;font-weight:500;padding:2px 9px;border-radius:999px;background:var(--line);color:var(--muted);margin-left:8px}
+.status.on{background:var(--green-800);color:#fff}
+.opts{display:flex;flex-wrap:wrap;gap:6px 22px;margin:4px 0 14px}
+.opts label{display:flex;gap:8px;align-items:center;font-size:.95rem;cursor:pointer}
+.opts input{width:18px;height:18px;accent-color:var(--green-800)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{
+  font:inherit;font-size:.92rem;cursor:pointer;border-radius:8px;padding:9px 14px;
+  border:1px solid var(--green-800);background:var(--green-800);color:#fff;
+}
+button.ghost{background:transparent;color:var(--green-800)}
+button:hover{filter:brightness(1.1)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.note{margin:14px 0 0;font-size:.84rem;color:var(--muted)}
+.note b{color:var(--ink);font-weight:600}
+
+/* Agenda */
+.agenda-head{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:34px 0 4px;flex-wrap:wrap}
+.agenda-head h2{margin:0;font-size:1.2rem}
+.agenda-head label{font-size:.88rem;color:var(--muted);display:flex;gap:6px;align-items:center;cursor:pointer}
+.tahap{margin:22px 0 0;padding:8px 12px;background:var(--green-100);border-radius:6px;font-size:.88rem;font-weight:600;color:var(--green-800)}
+ul.rows{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:96px 1fr auto;gap:14px;padding:14px 4px;border-bottom:1px solid var(--line);align-items:start}
+.when b{display:block;font-size:1rem;line-height:1.25}
+.when span{font-size:.8rem;color:var(--muted)}
+.what h3{margin:0;font-size:.98rem;font-weight:600;line-height:1.35}
+.what p{margin:2px 0 0;font-size:.84rem;color:var(--muted)}
+.state{text-align:right;min-width:104px}
+.pill{display:inline-block;font-size:.76rem;font-weight:600;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.state small{display:block;margin-top:4px;font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.s-live{background:linear-gradient(90deg,var(--gold-soft),transparent 70%);box-shadow:inset 4px 0 0 var(--gold)}
+.s-live .pill{background:var(--gold);border-color:var(--gold);color:#241a00}
+.s-next .pill{border-color:var(--green-600);color:var(--green-800)}
+.s-done .what h3,.s-done .when b{color:var(--done);font-weight:500}
+.s-done .what h3{text-decoration:line-through;text-decoration-color:var(--line)}
+.s-focus{outline:2px solid var(--green-600);outline-offset:-2px;border-radius:6px}
+
+/* Toast */
+#toasts{position:fixed;right:12px;left:12px;bottom:12px;display:grid;gap:8px;justify-items:end;z-index:50;pointer-events:none}
+.toast{pointer-events:auto;max-width:420px;width:100%;background:var(--green-900);color:#fff;border-left:5px solid var(--gold);border-radius:8px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.toast b{display:block;font-size:.95rem}
+.toast span{font-size:.84rem;opacity:.85}
+
+footer{margin-top:40px;font-size:.8rem;color:var(--muted);text-align:center}
+
+@media (max-width:560px){
+  .row{grid-template-columns:1fr auto;gap:4px 10px}
+  .when{grid-column:1/-1;display:flex;gap:8px;align-items:baseline}
+  .mile{grid-template-columns:1fr}
+  .hero h2{font-size:1.25rem}
+}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}}
+</style>
+<meta name="theme-color" content="#0b5a35">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+</head>
+<body>
+
+<header class="kop">
+  <div class="wrap">
+    <small>Bidang Kurikulum · Tahun Pelajaran 2026/2027</small>
+    <h1>MTs Negeri 7 Boyolali · Agenda Akhir Semester Gasal</h1>
+  </div>
+</header>
+
+<section class="hero" aria-live="off">
+  <div class="wrap">
+    <div class="live" id="live"></div>
+    <p class="label" id="heroLabel">Kegiatan berikutnya</p>
+    <h2 id="heroTitle">Memuat…</h2>
+    <p class="sub" id="heroSub"></p>
+    <div class="clock" role="timer" aria-label="Hitung mundur">
+      <div><b id="cd">00</b><span>hari</span></div>
+      <div><b id="ch">00</b><span>jam</span></div>
+      <div><b id="cm">00</b><span>menit</span></div>
+      <div><b id="cs">00</b><span>detik</span></div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <div class="mile" id="mile"></div>
+
+  <details class="panel" id="notifPanel">
+    <summary><span>Pengingat <span class="status" id="notifStatus">belum aktif</span></span></summary>
+    <div class="body">
+      <div class="opts">
+        <label><input type="checkbox" id="lead-d1"> 1 hari sebelum</label>
+        <label><input type="checkbox" id="lead-h1"> 1 jam sebelum</label>
+        <label><input type="checkbox" id="lead-start"> Saat dimulai</label>
+        <label><input type="checkbox" id="sound"> Bunyi “ting”</label>
+      </div>
+      <div class="btns">
+        <button id="btnEnable">Aktifkan notifikasi</button>
+        <button class="ghost" id="btnTest">Coba notifikasi</button>
+        <button class="ghost" id="btnIcs">Unduh kalender (.ics)</button>
+      </div>
+      <p class="note">
+        <b>Notifikasi muncul selama halaman ini terbuka</b> di browser (tab boleh di latar belakang).
+        Browser hanya mengizinkannya lewat <b>localhost</b> atau <b>HTTPS</b>; kalau file dibuka langsung dari folder, pengingat tetap tampil di dalam halaman.
+        Untuk pengingat yang tetap bunyi saat browser tertutup, unduh file .ics lalu buka di aplikasi Kalender HP atau Google Calendar.
+      </p>
+    </div>
+  </details>
+
+  <div class="agenda-head">
+    <h2>Seluruh agenda</h2>
+    <label><input type="checkbox" id="hideDone"> Sembunyikan yang selesai</label>
+  </div>
+  <div id="agenda"></div>
+
+  <footer>Sumber: Informasi Agenda Kegiatan Kurikulum November–Desember 2026, ditandatangani 18 November 2026. Waktu mengikuti WIB.</footer>
+</main>
+
+<div id="toasts" aria-live="polite"></div>
+
+<script>
+/* ===== Data agenda =====
+   s = mulai, e = selesai (WIB). flex = waktu "menyesuaikan" → diasumsikan 07.00–15.00. */
+const EVENTS = [
+ {n:1, t:1, d:"19 Nov", hari:"Kamis", jam:"07.00 – 08.00", title:"Murojaah persiapan Ujian Tahfidz Kelas bersama Wali Kelas", who:"Wali Kelas & Murid", s:"2026-11-19T07:00", e:"2026-11-19T08:00"},
+ {n:2, t:1, d:"20–21 Nov", hari:"Jumat – Sabtu", jam:"07.00 – 10.00", title:"Pelaksanaan Ujian Tahfidz Kelas bersama Wali Kelas", who:"Wali Kelas & Murid", s:"2026-11-20T07:00", e:"2026-11-21T10:00"},
+ {n:3, t:1, d:"25 Nov", hari:"Rabu", jam:"13.00 – 14.30", title:"Rapat Dinas Pembekalan ASAS Gasal bersama Kepala Madrasah", who:"Kepala Madrasah, Guru & Panitia", s:"2026-11-25T13:00", e:"2026-11-25T14:30"},
+ {n:4, t:1, d:"27 Nov", hari:"Jumat", jam:"Menyesuaikan", title:"Try Out Tes Kemampuan Akademik (TKA) Kabupaten bersama Erlangga", who:"Murid Kelas IX & Panitia", s:"2026-11-27T07:00", e:"2026-11-27T15:00", flex:1},
+ {n:5, t:1, d:"28 Nov", hari:"Sabtu", jam:"Menyesuaikan", title:"Persiapan teknis pelaksanaan ASAS Gasal", who:"Panitia ASAS Gasal", s:"2026-11-28T07:00", e:"2026-11-28T15:00", flex:1},
+ {n:6, t:2, d:"30 Nov–7 Des", hari:"Senin – Senin", jam:"07.00 – 12.30", title:"Pelaksanaan ASAS Gasal di MTs Negeri 7 Boyolali", who:"Panitia, Pengawas & Murid", s:"2026-11-30T07:00", e:"2026-12-07T12:30"},
+ {n:7, t:2, d:"8–9 Des", hari:"Selasa – Rabu", jam:"Menyesuaikan", title:"Pelaksanaan Ujian Susulan ASAS Gasal", who:"Panitia ASAS Gasal", s:"2026-12-08T07:00", e:"2026-12-09T15:00", flex:1},
+ {n:8, t:2, d:"8–10 Des", hari:"Selasa – Kamis", jam:"07.00 – 11.00", title:"Pelaksanaan ASAS Gasal khusus Kelas Program Khusus (PK)", who:"Panitia, Pengawas & Murid PK", s:"2026-12-08T07:00", e:"2026-12-10T11:00"},
+ {n:9, t:3, d:"7–10 Des", hari:"Senin – Kamis", jam:"Menyesuaikan", title:"Pengolahan Nilai Akhir Semester Gasal Kelas VIII", who:"Guru Mapel Kelas VIII", s:"2026-12-07T07:00", e:"2026-12-10T15:00", flex:1},
+ {n:10, t:3, d:"7–12 Des", hari:"Senin – Sabtu", jam:"Menyesuaikan", title:"Pengolahan Nilai Akhir Semester Gasal Kelas VII dan IX", who:"Guru Mapel Kelas VII & IX", s:"2026-12-07T07:00", e:"2026-12-12T15:00", flex:1},
+ {n:11, t:3, d:"11–12 Des", hari:"Jumat – Sabtu", jam:"Menyesuaikan", title:"Input Nilai Raport ke Aplikasi RDM (Kelas VIII)", who:"Wali Kelas VIII", s:"2026-12-11T07:00", e:"2026-12-12T15:00", flex:1},
+ {n:12, t:3, d:"14–15 Des", hari:"Senin – Selasa", jam:"Menyesuaikan", title:"Input Nilai Raport ke Aplikasi RDM (Kelas VII dan IX)", who:"Wali Kelas VII & IX", s:"2026-12-14T07:00", e:"2026-12-15T15:00", flex:1},
+ {n:13, t:3, d:"14–15 Des", hari:"Senin – Selasa", jam:"Menyesuaikan", title:"Pencetakan Raport Semester Gasal Kelas VIII", who:"Tim Kurikulum", s:"2026-12-14T07:00", e:"2026-12-15T15:00", flex:1},
+ {n:14, t:3, d:"16–17 Des", hari:"Rabu – Kamis", jam:"Menyesuaikan", title:"Pencetakan Raport Semester Gasal Kelas VII dan IX", who:"Tim Kurikulum", s:"2026-12-16T07:00", e:"2026-12-17T15:00", flex:1},
+ {n:15, t:3, d:"18 Des", hari:"Jumat", jam:"07.00 – 11.30", title:"Pengesahan Raport oleh Kepala Madrasah dan penyerahan ke Wali Kelas", who:"Kepala Madrasah & Wali Kelas", s:"2026-12-18T07:00", e:"2026-12-18T11:30"},
+ {n:16, t:3, d:"19 Des", hari:"Sabtu", jam:"08.00 s.d selesai", title:"Penyerahan Laporan Hasil Belajar (Raport) kepada Orang Tua/Wali Murid", who:"Wali Kelas & Orang Tua/Wali", s:"2026-12-19T08:00", e:"2026-12-19T12:00", open:1},
+ {n:17, t:3, d:"21 Des–2 Jan", hari:"Libur semester", jam:"Menyesuaikan", title:"Libur Akhir Semester Gasal Tahun Pelajaran 2026/2027", who:"Seluruh Warga Madrasah", s:"2026-12-21T00:00", e:"2027-01-02T23:59", flex:1}
+];
+const TAHAP = {1:"Tahap I · Persiapan, ujian tahfidz, dan pembekalan", 2:"Tahap II · Pelaksanaan Asesmen Sumatif Akhir Semester (ASAS) Gasal", 3:"Tahap III · Pengolahan nilai, RDM, pencetakan raport, dan libur semester"};
+const TZ = "+07:00";
+EVENTS.forEach(ev=>{ ev.S = new Date(ev.s+":00"+TZ).getTime(); ev.E = new Date(ev.e+":00"+TZ).getTime(); });
+
+/* ===== Penyimpanan (aman bila localStorage diblokir) ===== */
+const mem = {};
+const store = {
+  get(k,def){ try{ const v=localStorage.getItem(k); return v===null?(k in mem?mem[k]:def):JSON.parse(v);}catch(e){ return k in mem?mem[k]:def; } },
+  set(k,v){ mem[k]=v; try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+};
+
+const LEADS = [
+  {k:"d1", ms:864e5, pre:"Besok"},
+  {k:"h1", ms:36e5, pre:"1 jam lagi"},
+  {k:"start", ms:0, pre:"Dimulai sekarang"}
+];
+const settings = store.get("agenda-settings",{d1:true,h1:true,start:true,sound:true});
+const fired = new Set(store.get("agenda-fired",[]));
+
+/* ===== Util ===== */
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2,"0");
+function split(ms){
+  ms=Math.max(0,ms); const t=Math.floor(ms/1000);
+  return {d:Math.floor(t/86400), h:Math.floor(t%86400/3600), m:Math.floor(t%3600/60), s:t%60};
+}
+function rel(ms){
+  const x=split(ms);
+  if(x.d>0) return x.d+" hari "+x.h+" jam";
+  if(x.h>0) return x.h+" jam "+x.m+" menit";
+  return Math.max(1,x.m)+" menit";
+}
+function fullDate(ev){ return ev.hari.includes("Libur")? ev.d+" 2026–2027" : ev.hari+", "+ev.d+" 2026"; }
+function esc(s){ return s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])); }
+
+/* ===== Hero ===== */
+function renderHero(now){
+  const live = EVENTS.filter(e=>e.S<=now && now<e.E && e.n!==17);
+  const next = EVENTS.filter(e=>e.S>now).sort((a,b)=>a.S-b.S)[0];
+  $("live").innerHTML = live.slice(0,3).map(e=>`<span class="chip"><i class="dot"></i>Berlangsung: ${esc(e.title.length>46?e.title.slice(0,44)+"…":e.title)}</span>`).join("")
+    + (live.length>3?`<span class="chip">+${live.length-3} lainnya</span>`:"");
+  let target, label, title, sub;
+  if(next){
+    target = next.S; label = "Kegiatan berikutnya";
+    title = next.title; sub = fullDate(next)+(next.flex?" · waktu menyesuaikan":" · "+next.jam)+" · "+next.who;
+    sub = fullDate(next)+", "+(next.flex?"waktu menyesuaikan":next.jam+" WIB")+". Pelaksana: "+next.who+".";
+  } else {
+    const last = EVENTS[EVENTS.length-1];
+    if(now<last.E){ target=last.E; label="Libur semester berlangsung"; title="Selamat berlibur. Kegiatan belajar dimulai kembali setelah 2 Januari 2027."; sub=""; }
+    else { target=now; label="Selesai"; title="Seluruh agenda semester gasal telah terlaksana."; sub=""; }
+  }
+  $("heroLabel").textContent = label;
+  $("heroTitle").textContent = title;
+  $("heroSub").textContent = sub;
+  const x = split(target-now);
+  $("cd").textContent=pad(x.d); $("ch").textContent=pad(x.h); $("cm").textContent=pad(x.m); $("cs").textContent=pad(x.s);
+  document.title = next ? `${x.d}h ${pad(x.h)}:${pad(x.m)}:${pad(x.s)} · ${next.title.slice(0,32)}` : "Agenda Kurikulum · MTsN 7 Boyolali";
+}
+
+/* ===== Tonggak ===== */
+function renderMile(now){
+  const items = [EVENTS.find(e=>e.n===15), EVENTS.find(e=>e.n===16), EVENTS.find(e=>e.n===17)];
+  const pick = [items[1], items[2]];
+  $("mile").innerHTML = pick.map(e=>{
+    let v;
+    if(now<e.S){ const x=split(e.S-now); v = x.d>0? x.d+" hari lagi" : rel(e.S-now)+" lagi"; }
+    else if(now<e.E) v="Sedang berlangsung";
+    else v="Selesai";
+    return `<div><small>${e.n===16?"Penyerahan raport ke orang tua":"Libur akhir semester"}</small><strong>${v}</strong><em>${e.d} ${e.n===17?"":"Desember 2026"}</em></div>`;
+  }).join("");
+}
+
+/* ===== Daftar agenda ===== */
+function stateOf(e,now){ return now>=e.E?"done": now>=e.S?"live":"next"; }
+function renderAgenda(now){
+  const hide = $("hideDone").checked;
+  let html="", lastT=0, firstNext=null;
+  EVENTS.forEach(e=>{ if(!firstNext && now<e.S) firstNext=e; });
+  EVENTS.forEach(e=>{
+    const st = stateOf(e,now);
+    if(hide && st==="done") return;
+    if(e.t!==lastT){ html+=`</ul><div class="tahap">${TAHAP[e.t]}</div><ul class="rows">`; lastT=e.t; }
+    let pill, small;
+    if(st==="done"){ pill="Selesai"; small=""; }
+    else if(st==="live"){ pill="Berlangsung"; small = e.n===17? "" : "berakhir "+rel(e.E-now)+" lagi"; }
+    else { pill="Akan datang"; small="dalam "+rel(e.S-now); }
+    html+=`<li class="row s-${st}${firstNext===e?" s-focus":""}">
+      <div class="when"><b>${e.d}</b><span>${e.hari}</span></div>
+      <div class="what"><h3>${esc(e.title)}</h3><p>${e.jam==="Menyesuaikan"?"Waktu menyesuaikan":e.jam+" WIB"}</p><p>${esc(e.who)}</p></div>
+      <div class="state"><span class="pill">${pill}</span><small>${small}</small></div>
+    </li>`;
+  });
+  $("agenda").innerHTML = html.replace(/^<\/ul>/,"")+"</ul>";
+}
+
+/* ===== Notifikasi ===== */
+function canNotify(){ return "Notification" in window; }
+function updateStatus(){
+  const el=$("notifStatus"); let on=false, txt="belum aktif";
+  if(!canNotify()) txt="hanya di dalam halaman";
+  else if(Notification.permission==="granted"){ on=true; txt="aktif"; }
+  else if(Notification.permission==="denied") txt="diblokir browser";
+  el.textContent=txt; el.className="status"+(on?" on":"");
+  $("btnEnable").style.display = (canNotify() && Notification.permission==="default")?"":"none";
+}
+function beep(){
+  if(!settings.sound) return;
+  try{
+    const ctx=new (window.AudioContext||window.webkitAudioContext)();
+    [880,1175].forEach((f,i)=>{
+      const o=ctx.createOscillator(), g=ctx.createGain();
+      o.frequency.value=f; o.type="sine"; o.connect(g); g.connect(ctx.destination);
+      const t=ctx.currentTime+i*.18;
+      g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.25,t+.02); g.gain.exponentialRampToValueAtTime(.0001,t+.4);
+      o.start(t); o.stop(t+.42);
+    });
+  }catch(e){}
+}
+function toast(title,body){
+  const d=document.createElement("div"); d.className="toast";
+  d.innerHTML=`<b>${esc(title)}</b><span>${esc(body)}</span>`;
+  $("toasts").appendChild(d);
+  setTimeout(()=>d.remove(),12000);
+  d.addEventListener("click",()=>d.remove());
+}
+function notify(title,body){
+  toast(title,body); beep();
+  if(canNotify() && Notification.permission==="granted"){
+    try{ new Notification(title,{body, tag:title}); }catch(e){}
+  }
+}
+function checkReminders(){
+  const now=Date.now(), GRACE=30*60*1000;
+  let changed=false;
+  EVENTS.forEach(e=>{
+    if(e.n===17 && false) return;
+    if(now>=e.E) return;
+    const due = LEADS.filter(l=>settings[l.k] && e.S-l.ms<=now);
+    if(!due.length) return;
+    const latest = due.reduce((a,b)=>a.ms<b.ms?a:b);
+    const key=e.n+"|"+latest.k;
+    if(!fired.has(key)){
+      if(now-(e.S-latest.ms)<=GRACE){
+        const t = latest.k==="start" ? "Dimulai sekarang: "+e.title : latest.pre+": "+e.title;
+        notify(t, fullDate(e)+", "+(e.jam==="Menyesuaikan"?"waktu menyesuaikan":e.jam+" WIB")+". "+e.who);
+      }
+    }
+    due.forEach(l=>{ const k=e.n+"|"+l.k; if(!fired.has(k)){ fired.add(k); changed=true; } });
+  });
+  if(changed) store.set("agenda-fired",[...fired]);
+}
+
+/* ===== Kalender .ics ===== */
+function icsDate(ms){ return new Date(ms).toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,""); }
+function downloadIcs(){
+  const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//MTsN 7 Boyolali//Agenda Kurikulum//ID","CALSCALE:GREGORIAN","X-WR-CALNAME:Agenda Kurikulum MTsN 7 Boyolali"];
+  EVENTS.forEach(e=>{
+    L.push("BEGIN:VEVENT","UID:agenda-"+e.n+"-2026@mtsn7boyolali","DTSTAMP:"+icsDate(Date.now()),
+      "DTSTART:"+icsDate(e.S),"DTEND:"+icsDate(e.E),
+      "SUMMARY:"+e.title.replace(/[,;]/g," "),
+      "DESCRIPTION:Pelaksana: "+e.who.replace(/[,;]/g," ")+(e.flex?"\\nWaktu menyesuaikan":""));
+    if(e.n!==17){
+      if(settings.d1) L.push("BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:Besok: "+e.title.replace(/[,;]/g," "),"TRIGGER:-P1D","END:VALARM");
+      if(settings.h1) L.push("BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:1 jam lagi: "+e.title.replace(/[,;]/g," "),"TRIGGER:-PT1H","END:VALARM");
+      if(settings.start) L.push("BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:Dimulai: "+e.title.replace(/[,;]/g," "),"TRIGGER:PT0S","END:VALARM");
+    }
+    L.push("END:VEVENT");
+  });
+  L.push("END:VCALENDAR");
+  const blob=new Blob([L.join("\r\n")],{type:"text/calendar"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="agenda-kurikulum-mtsn7-boyolali.ics";
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+/* ===== Pengaturan UI ===== */
+["d1","h1","start"].forEach(k=>{
+  const el=$("lead-"+k); el.checked=!!settings[k];
+  el.addEventListener("change",()=>{ settings[k]=el.checked; store.set("agenda-settings",settings); });
+});
+$("sound").checked=!!settings.sound;
+$("sound").addEventListener("change",e=>{ settings.sound=e.target.checked; store.set("agenda-settings",settings); });
+$("btnEnable").addEventListener("click",async()=>{
+  if(!canNotify()) return;
+  try{ await Notification.requestPermission(); }catch(e){}
+  updateStatus();
+  if(Notification.permission==="granted") notify("Notifikasi aktif","Pengingat agenda akan muncul di sini.");
+});
+$("btnTest").addEventListener("click",()=>notify("Contoh pengingat","Besok: Penyerahan Laporan Hasil Belajar (Raport) kepada Orang Tua/Wali Murid"));
+$("btnIcs").addEventListener("click",downloadIcs);
+$("hideDone").checked=!!store.get("agenda-hide",false);
+$("hideDone").addEventListener("change",()=>{ store.set("agenda-hide",$("hideDone").checked); renderAgenda(Date.now()); });
+updateStatus();
+
+/* ===== Jalankan ===== */
+function tick(){ renderHero(Date.now()); }
+tick(); renderMile(Date.now()); renderAgenda(Date.now()); checkReminders();
+setInterval(tick,1000);
+setInterval(()=>{ const n=Date.now(); renderMile(n); renderAgenda(n); },30000);
+setInterval(checkReminders,15000);
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden){ tick(); checkReminders(); } });
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
+</script>
+</body>
+</html>

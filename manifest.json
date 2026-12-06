@@ -1,0 +1,32 @@
+{
+  "name": "Hitung Mundur Agenda Kurikulum · MTsN 7 Boyolali",
+  "short_name": "Agenda MTsN 7",
+  "description": "Hitung mundur dan pengingat agenda akhir semester gasal 2026/2027 MTs Negeri 7 Boyolali.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#ffffff",
+  "theme_color": "#0b5a35",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
